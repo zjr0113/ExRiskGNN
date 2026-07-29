@@ -1,0 +1,3 @@
+
+
+INJECTION_ATTACKS = {"nipa"}

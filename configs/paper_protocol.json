@@ -1,0 +1,92 @@
+{
+  "method": "ExRiskGNN",
+  "data": {
+    "datasets": ["cora", "citeseer", "acm", "pubmed"],
+    "largest_connected_component": true,
+    "split": {
+      "train": 0.1,
+      "validation": 0.1,
+      "test": 0.8,
+      "seed": 15
+    }
+  },
+  "main_evaluation": {
+    "datasets": ["cora", "citeseer", "acm"],
+    "attacks": ["dice", "random", "mettack", "pgd"],
+    "perturbation_rates": [0.1, 0.15, 0.2],
+    "attack_seed": 15,
+    "fixed_attacked_graph_per_setting": true,
+    "defense_training_seeds": [1, 2, 3, 4, 5]
+  },
+  "pubmed_evaluation": {
+    "attacks": ["dice", "random"],
+    "perturbation_rates": [0.05, 0.1, 0.15, 0.2],
+    "attack_seed": 15,
+    "fixed_attacked_graph_per_setting": true,
+    "defense_training_seeds": [1, 2, 3, 4, 5]
+  },
+  "node_injection_evaluation": {
+    "datasets": ["cora", "citeseer"],
+    "attack": "nipa",
+    "injection_rates": [0.01, 0.02],
+    "attack_seed": 1,
+    "defense_training_seeds": [1, 2, 3, 4, 5],
+    "details": "configs/nipa_protocol.json"
+  },
+  "adaptive_evaluation": {
+    "datasets": ["cora", "citeseer"],
+    "attack": "adaptive_pgd",
+    "perturbation_rates": [0.1, 0.15, 0.2],
+    "attack_seed": 15,
+    "fixed_attacked_graph_per_setting": true,
+    "defense_training_seeds": [1, 2, 3, 4, 5]
+  },
+  "attack_generation": {
+    "budget": "floor(perturbation_rate * clean_undirected_edges)",
+    "mettack": {
+      "variant": "Meta-Self",
+      "structure_only": true,
+      "epochs": 400,
+      "hidden_dimension": 16,
+      "dropout": 0.5,
+      "learning_rate": 0.01,
+      "weight_decay": 0.0005,
+      "patience": 30
+    },
+    "pgd": {
+      "structure_only": true,
+      "epochs": 18,
+      "hidden_dimension": 16,
+      "dropout": 0.5,
+      "learning_rate": 0.01,
+      "weight_decay": 0.0005,
+      "loss": "CE"
+    },
+    "adaptive_pgd": {
+      "surrogate": "fixed gray-box differentiable ExRiskGNN proxy",
+      "epochs": 30,
+      "inner_steps": 3,
+      "step_size": 0.05,
+      "loss": "CE",
+      "initialization": "standard PGD graph",
+      "selection": "best surrogate-objective iterate",
+      "raw_gcn_objective_weight": 2.0,
+      "target_scope": "non-training nodes"
+    },
+    "random": {
+      "operation": "edge_flip"
+    }
+  },
+  "base_classifier": {
+    "architecture": "two-layer GCN",
+    "hidden_dimension": 32,
+    "dropout": 0.5,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0005
+  },
+  "configuration_note": {
+    "resolved_defaults": "attack/utils.py",
+    "reason": "A small number of dataset-attack-budget settings use the recorded validation-selected overrides that produced the paper runs.",
+    "statistics": "population mean and population standard deviation over five defense-training seeds"
+  }
+}

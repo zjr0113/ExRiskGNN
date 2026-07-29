@@ -1,0 +1,46 @@
+{
+  "source_commit": "92ad433645fef68c8e3d74458451842323809bf6",
+  "split_seed": 15,
+  "attack_seed": 1,
+  "burn_in": 50,
+  "batch_size": 10,
+  "attack_learning_rate": 0.01,
+  "gamma": 0.9,
+  "epsilon_start": 1.0,
+  "epsilon_end": 0.05,
+  "settings": {
+    "cora_0.01": {
+      "episodes": 20,
+      "epsilon_steps": 6000,
+      "edge_risk_threshold": 0.927,
+      "ppr_weight": 0.1,
+      "feature_weight": 0.9,
+      "node_risk_threshold": 0.5
+    },
+    "cora_0.02": {
+      "episodes": 15,
+      "epsilon_steps": 6000,
+      "edge_risk_threshold": 0.86,
+      "ppr_weight": 0.1,
+      "feature_weight": 0.9,
+      "node_risk_threshold": 0.5
+    },
+    "citeseer_0.01": {
+      "episodes": 30,
+      "epsilon_steps": 30000,
+      "edge_risk_threshold": 0.963,
+      "ppr_weight": 0.0,
+      "feature_weight": 1.0,
+      "node_risk_threshold": 0.45
+    },
+    "citeseer_0.02": {
+      "episodes": 15,
+      "epsilon_steps": 6000,
+      "edge_risk_threshold": 0.9,
+      "ppr_weight": 0.0,
+      "feature_weight": 1.0,
+      "node_risk_threshold": 0.5
+    }
+  }
+}
+
