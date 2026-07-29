@@ -2,7 +2,7 @@
 
 ## NIPA (DeepRobust)
 
-- Repository: https://github.com/DSE-MSU/DeepRobust
+- Upstream project: DeepRobust (DSE-MSU)
 - Commit: `92ad433645fef68c8e3d74458451842323809bf6`
 - DeepRobust version at this commit: `0.2.11`
 - License: MIT

@@ -146,6 +146,8 @@ retained under `third_party/`. See `ATTACKS.md` for the complete attack mapping.
 
 - The repository contains no author names, affiliations, personal email
   addresses, server paths, commit history, or experiment logs from this work.
+- This archive is intended for direct conference upload and contains no
+  external repository address; the manuscript does not need a code link.
 - Third-party author names and contact details remain only where required by
   upstream licenses and source attribution.
 - The repository does not include result-summary tables, as requested for this
