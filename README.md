@@ -18,11 +18,12 @@ risk for loss reweighting.
 .
 ├── attack/                    # Structural and node-injection attack generation
 ├── configs/                   # Paper and NIPA protocol records
+├── data/                      # Bundled Cora, CiteSeer, ACM, and PubMed files
 ├── module1/                   # Edge-excluded risk estimation and purification
 ├── module2/                   # Residual edge-risk to node-risk propagation
 ├── third_party/               # Minimal pinned NIPA source and license
 ├── scripts/                   # Reproduction entry points
-├── framework.png             # Overview of the ExRiskGNN workflow
+├── framework.png              # Overview of the ExRiskGNN workflow
 ├── ATTACKS.md                 # Attack scope, generation, and provenance
 ├── arguments.py               # ExRiskGNN training arguments
 ├── data_load.py               # Dataset loading and fixed 10/10/80 splits
@@ -30,8 +31,8 @@ risk for loss reweighting.
 └── train.py                   # Node-risk-aware robust training
 ```
 
-Generated datasets, attacked graphs, intermediate tensors, checkpoints, and
-logs are intentionally excluded from version control.
+Generated attacked graphs, intermediate tensors, checkpoints, and logs are
+intentionally excluded from version control.
 
 ## Environment
 
@@ -50,12 +51,11 @@ PyTorch Geometric wheel index before installing the remaining requirements.
 
 ## Data
 
-The experiments use Cora, CiteSeer, ACM, and PubMed. `data_load.py` obtains the
-public datasets through DeepRobust and stores them under `data/`. The code keeps
-the largest connected component and uses a fixed, stratified 10%/10%/80%
-train/validation/test split with split seed 15.
-
-No dataset copy is included in this reviewer release.
+The reviewer release bundles Cora, CiteSeer, ACM, and PubMed under `data/` in
+the formats expected by DeepRobust, so the standard runs do not need to fetch
+dataset files. `data_load.py` keeps the largest connected component and uses a
+fixed, stratified 10%/10%/80% train/validation/test split with split seed 15.
+See `data/README.md` for the file mapping.
 
 ## Quick start
 
@@ -71,6 +71,13 @@ The script performs four stages:
 2. Estimate edge risk with edge exclusion and build the purified graph.
 3. Propagate residual edge risk to node risk.
 4. Train the two-layer GCN for five independent defense-training runs.
+
+The terminal ends with per-trial validation and test accuracy followed by:
+
+```text
+[FINAL RESULT] Average Accuracy: <mean> ± <standard deviation>
+Summary: logs/<dataset>/<attack>/<setting>/exriskgnn_train_summary.json
+```
 
 To reuse an existing attacked graph, set `GENERATE_ATTACK=0`:
 

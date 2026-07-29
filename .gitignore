@@ -8,7 +8,6 @@ __pycache__/
 venv/
 env/
 
-data/
 attacks/
 gw2/
 logs/
@@ -24,4 +23,3 @@ grid_results/
 *.pt
 *.pth
 *.ckpt
-
