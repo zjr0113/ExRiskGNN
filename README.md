@@ -10,6 +10,8 @@ estimates edge risk after excluding the target edge, purifies the attacked
 graph with the resulting risk signal, and propagates residual edge risk to node
 risk for loss reweighting.
 
+![Overview of ExRiskGNN](framework.png)
+
 ## Repository layout
 
 ```text
@@ -20,6 +22,7 @@ risk for loss reweighting.
 ├── module2/                   # Residual edge-risk to node-risk propagation
 ├── third_party/               # Minimal pinned NIPA source and license
 ├── scripts/                   # Reproduction entry points
+├── framework.png             # Overview of the ExRiskGNN workflow
 ├── ATTACKS.md                 # Attack scope, generation, and provenance
 ├── arguments.py               # ExRiskGNN training arguments
 ├── data_load.py               # Dataset loading and fixed 10/10/80 splits
