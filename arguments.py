@@ -47,7 +47,7 @@ def parse_args():
     parser.add_argument(
         "--struct_decision_mode",
         default="fused",
-        choices=["fused", "guard", "dual", "ppr", "feature"],
+        choices=["fused", "ppr_feat_guard", "local_adaptive"],
     )
     parser.add_argument("--struct_score_threshold", type=float, default=0.865)
     parser.add_argument("--struct_feat_threshold", type=float, default=0.35)

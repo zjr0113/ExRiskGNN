@@ -41,9 +41,10 @@ its generated metadata. The adaptive attack uses the fixed,
 dataset-independent surrogate defined in `attack/utils.py`. It starts from the
 corresponding standard-PGD graph, performs 30 projected-gradient steps with
 three surrogate-victim updates per step, and selects the iterate with the best
-combined defense-aware and raw-GCN objective. Generate the standard-PGD graph
-for the same dataset, perturbation rate, and seed before running
-`scripts/run_adaptive_grid.sh`.
+combined defense-aware and raw-GCN objective. Generate the standard-PGD graph for the same dataset, perturbation rate, and
+seed before calling `python -m attack.generate --attack adaptive_pgd` manually.
+`scripts/run_adaptive_grid.sh` checks for the corresponding standard-PGD graph
+and generates it automatically if it is missing.
 
 ## NIPA node injection
 

@@ -548,7 +548,7 @@ def save_outputs(
         json.dump(config, f, ensure_ascii=False, indent=2)
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Experiment 2 anomaly-guided node detection (improved)")
+    parser = argparse.ArgumentParser(description="ExRiskGNN stage-two residual edge-risk to node-risk propagation")
     parser.add_argument("--dataset", type=str, default="cora")
     parser.add_argument("--data_source", type=str, default="deeprobust", choices=["deeprobust"])
     parser.add_argument("--deeprobust_setting", type=str, default="nettack", choices=["nettack"])
