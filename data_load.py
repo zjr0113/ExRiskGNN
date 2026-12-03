@@ -1,3 +1,4 @@
+import os
 import os.path as osp
 
 import numpy as np
@@ -75,6 +76,7 @@ def load_data(
 
     if data_dir is None:
         data_dir = osp.join(osp.dirname(__file__), "data")
+    os.makedirs(data_dir, exist_ok=True)
 
     dset = dset.lower()
     data_source = str(data_source).lower()

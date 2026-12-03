@@ -1,14 +1,18 @@
 # ExRiskGNN
 
+[![AAAI](https://img.shields.io/badge/AAAI-2027-b31b1b.svg)](#citation)
 [![Python](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2.2%2Bcu121-ee4c2c.svg)](https://pytorch.org/)
 [![PyG](https://img.shields.io/badge/PyG-2.0.3-3C2179.svg)](https://pytorch-geometric.readthedocs.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-Official implementation of the **AAAI** paper:
+Official implementation of the **AAAI 2027** paper:
 
 > **ExRiskGNN: Mitigating Self-Support Bias for Robust Graph Learning against Structural Attacks**
-> <!-- TODO: Fill in the final author list and paper/arXiv URL after camera-ready publication -->
+>
+> Jiarui Zhao, Jintao Zhai, Zeli Wang
+>
+> *College of Computer Science and Technology, Chongqing University of Posts and Telecommunications, China*
 
 ExRiskGNN addresses **self-support bias** in edge-risk estimation. When an
 observed edge is evaluated on a graph that still contains that edge, the edge
@@ -19,22 +23,13 @@ risk to node risk for loss reweighting.
 
 ![Overview of ExRiskGNN](framework.png)
 
-## Code and Dataset Links
-
-- **Official Code Repository**: https://github.com/zjr0113/ExRiskGNN
-- **Bundled Benchmark Datasets**: https://github.com/zjr0113/ExRiskGNN/tree/main/data
-- **Upstream Public Dataset Sources** (full mapping in [`data/README.md`](data/README.md)):
-  - Cora & CiteSeer (`.npz`): https://github.com/danielzuegner/gnn-meta-attack/tree/master/data (via [DeepRobust](https://github.com/DSE-MSU/DeepRobust))
-  - ACM (`acm.zip`): https://github.com/ChandlerBang/Pro-GNN/tree/master/other_datasets
-  - PubMed (`ind.pubmed.*`): https://github.com/tkipf/gcn/tree/master/gcn/data
-
 ## Repository Layout
 
 ```text
 .
 ├── attack/                    # Structural and node-injection attack generation
 ├── configs/                   # Protocol documentation records (paper & NIPA)
-├── data/                      # Bundled Cora, CiteSeer, ACM, and PubMed datasets
+├── data/                      # Local cache directory (auto-populated on first run)
 ├── module1/                   # Edge-excluded risk estimation and graph purification
 ├── module2/                   # Residual edge-risk to node-risk propagation
 ├── scripts/                   # End-to-end reproduction scripts
@@ -51,9 +46,9 @@ risk to node risk for loss reweighting.
 └── utils.py                   # Seeding, accuracy, and adjacency normalization
 ```
 
-Generated attacked graphs (`attacks/`), intermediate defense tensors (`gw2/`),
-checkpoints, and logs (`logs/`) are excluded from version control and produced
-automatically during execution.
+Dataset files (`data/`), generated attacked graphs (`attacks/`), intermediate
+defense tensors (`gw2/`), checkpoints, and logs (`logs/`) are excluded from
+version control and created automatically during execution.
 
 ## Environment
 
@@ -83,13 +78,13 @@ PyTorch and `torch-sparse` wheels from the official
 
 ## Data
 
-All four public benchmark datasets (**Cora**, **CiteSeer**, **ACM**, and
-**PubMed**) are bundled under [`data/`](data/) in the formats expected by
-`deeprobust==0.2.11`, so standard runs work out of the box without network
-downloads. `data_load.py` keeps the largest connected component and applies a
-fixed, stratified 10%/10%/80% train/validation/test split (`split_seed=15`).
-See [`data/README.md`](data/README.md) for file mappings and upstream dataset
-sources.
+This repository contains code only and does not bundle raw benchmark datasets.
+On first run, `data_load.py` automatically downloads **Cora**, **CiteSeer**,
+**ACM**, and **PubMed** into `data/` through `deeprobust==0.2.11`, retains the
+largest connected component, and builds a fixed, stratified 10%/10%/80%
+train/validation/test split (`split_seed=15`). If running in an offline
+environment, place the corresponding DeepRobust-format files under `data/`
+before launching the scripts.
 
 ## Quick Start
 
@@ -218,13 +213,18 @@ hardware versions.
 If you find this repository helpful in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{exriskgnn,
+@inproceedings{zhao2027exriskgnn,
   title     = {ExRiskGNN: Mitigating Self-Support Bias for Robust Graph Learning against Structural Attacks},
-  author    = {<Author List>},
+  author    = {Zhao, Jiarui and Zhai, Jintao and Wang, Zeli},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
 ```
+
+## Contact
+
+For questions regarding the paper or code, please contact Jiarui Zhao
+(`2024212111@stu.cqupt.edu.cn`) or Zeli Wang (`zlwang@cqupt.edu.cn`).
 
 ## License
 

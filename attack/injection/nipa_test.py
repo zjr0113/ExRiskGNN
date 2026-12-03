@@ -145,8 +145,10 @@ def main() -> None:
         preprocess,
     ) = import_official_components()
 
+    data_dir = PROJECT_ROOT / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
     data = Dataset(
-        root=str(PROJECT_ROOT / "data"),
+        root=str(data_dir),
         name=args.dataset,
         setting="nettack",
         seed=args.split_seed,
