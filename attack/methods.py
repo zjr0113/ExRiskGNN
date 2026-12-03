@@ -691,7 +691,7 @@ def run_adaptive_pgd(
         "deletions": int(deletions),
         "mean_flipped_proxy_reliability": float(flipped_reliability.mean().item()),
         "mean_flipped_soft_keep_probability": float(flipped_keep.mean().item()),
-        "requires_exact_exrelgnn_final_evaluation": True,
+        "requires_exact_exriskgnn_final_evaluation": True,
     }
     return _modified_adj_to_scipy(modified_adj), None, info
 

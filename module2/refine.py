@@ -818,7 +818,7 @@ def main():
     )
 
     print(
-        "Experiment 2 (improved) node detection summary: "
+        "ExRiskGNN stage-two node-risk summary: "
         f"abnormal_nodes={abnormal_count}, "
         f"anomaly_mean={config['anomaly_score_mean']:.4f}, "
         f"threshold={threshold:.4f}, "
