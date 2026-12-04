@@ -14,6 +14,8 @@ Official implementation of the **AAAI 2027** paper:
 >
 > *College of Computer Science and Technology, Chongqing University of Posts and Telecommunications, China*
 
+📄 **Technical Supplement (AAAI-27)**: [Technical_Supplement.pdf](./Technical_Supplement.pdf)
+
 ExRiskGNN addresses **self-support bias** in edge-risk estimation. When an
 observed edge is evaluated on a graph that still contains that edge, the edge
 can artificially strengthen the evidence used to judge itself. ExRiskGNN
